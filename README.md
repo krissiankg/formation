@@ -11,6 +11,12 @@ mobile que sur ordinateur.
 
 **Site en ligne : [www.forgeia.site](https://www.forgeia.site)**
 
+### Ce que j'ai construit
+
+- Conçu et développé la plateforme qui vend et fait vivre ma formation FORGE IA à Godomey.
+- Relié le parcours complet : publicité, inscription, paiement Mobile Money (FedaPay), espace élève, projets notés et certificat.
+- Donné au formateur un tableau de bord pour gérer les inscrits, le programme, les tests et les ressources sans toucher au code.
+
 ## Fonctionnalités
 
 ### Pour les visiteurs
