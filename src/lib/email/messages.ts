@@ -30,8 +30,9 @@ export function accountCreatedEmail(input: { firstname: string; scheduleLabel: s
       hello(input.firstname),
       `Merci pour ton inscription à la formation FORGE IA (${input.scheduleLabel}), qui commence le ${formation.startLabel}.`,
       input.groupUrl
-        ? `Rejoins maintenant le groupe WhatsApp de la formation. C'est là que le formateur donne l'adresse exacte, le déroulé de la 1re séance et la façon de régler ta préinscription de ${formatFcfa(formation.registrationFee)}.`
-        : `Écris maintenant au formateur sur WhatsApp : il t'ajoute au groupe de la formation, où il donne l'adresse exacte, le déroulé de la 1re séance et la façon de régler ta préinscription de ${formatFcfa(formation.registrationFee)}.`,
+        ? `Rejoins maintenant le groupe WhatsApp de la formation. Le formateur t'y explique le déroulé de la 1re séance et la façon de régler ta préinscription de ${formatFcfa(formation.registrationFee)}.`
+        : `Écris maintenant au formateur sur WhatsApp : il t'ajoute au groupe de la formation et t'explique comment régler ta préinscription de ${formatFcfa(formation.registrationFee)}.`,
+      `Règle ta préinscription pour connaître l'adresse exacte du lieu de formation : elle n'est donnée qu'une fois la préinscription réglée. Elle est comprise dans le total de ${formatFcfa(formation.totalPrice)}.`,
       "Ta place est réservée dès que le formateur valide ta préinscription. Tu reçois alors un email pour créer ton mot de passe et ouvrir ton espace apprenant.",
     ],
     button: groupButton(input.groupUrl),
@@ -45,7 +46,7 @@ export function registrationReminderEmail(input: { firstname: string; scheduleLa
     paragraphs: [
       hello(input.firstname),
       `Tu es inscrit à la formation FORGE IA (${input.scheduleLabel}), qui commence le ${formation.startLabel}. Ta place n'est pas encore réservée : il reste à régler ta préinscription de ${formatFcfa(formation.registrationFee)} au formateur.`,
-      "Tout se passe dans le groupe WhatsApp de la formation : l'adresse exacte, le déroulé de la 1re séance et le paiement de la préinscription.",
+      "Règle-la pour connaître l'adresse exacte du lieu de formation : elle n'est donnée qu'une fois la préinscription réglée. Le formateur t'explique comment payer dans le groupe WhatsApp de la formation.",
     ],
     button: groupButton(input.groupUrl),
     footnote: groupFootnote,

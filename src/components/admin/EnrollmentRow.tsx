@@ -6,6 +6,7 @@ import { formation } from "@/lib/config/formation";
 import { formatFcfa } from "@/lib/format";
 import type { AccessOverride, Enrollment } from "@/lib/types";
 import { getCourseAccess } from "@/lib/access/course-access";
+import { canDeleteEnrollment } from "@/lib/programme/payments";
 import { toWhatsAppDigits } from "@/lib/whatsapp";
 import { PaymentStatusBadge } from "@/components/admin/PaymentStatusBadge";
 import { PaymentScheduleControl } from "@/components/admin/PaymentScheduleControl";
@@ -28,6 +29,7 @@ export function EnrollmentRow({
   const router = useRouter();
   const [sending, setSending] = useState(false);
   const [validating, setValidating] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
   const [override, setOverride] = useState<"auto" | AccessOverride>(enrollment.accessOverride ?? "auto");
@@ -121,6 +123,31 @@ export function EnrollmentRow({
       setTimeout(() => setStatusMsg(null), 3500);
     } finally {
       setValidating(false);
+    }
+  }
+
+  /** Inscrit qui n'a jamais réglé sa préinscription malgré les relances : le formateur l'enlève de la liste. */
+  async function handleDelete() {
+    const ok = window.confirm(
+      `Supprimer ${enrollment.fullName} de la liste des inscrits ?\n\n` +
+        "Son inscription sera effacée définitivement. Tu ne pourras pas l'annuler, mais la personne pourra se réinscrire sur le site.",
+    );
+    if (!ok) return;
+    setDeleting(true);
+    setStatusMsg(null);
+    try {
+      const res = await fetch("/api/admin/enrollments/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: enrollment.id }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Erreur");
+      router.refresh();
+    } catch (err) {
+      setStatusMsg(`❌ ${err instanceof Error && err.message ? err.message : "Erreur"}`);
+      setTimeout(() => setStatusMsg(null), 3500);
+      setDeleting(false);
     }
   }
 
@@ -277,6 +304,19 @@ export function EnrollmentRow({
         >
           <span aria-hidden>🪙</span>
           <span className="font-semibold">+Coins</span>
+        </button>
+      )}
+
+      {canDeleteEnrollment(enrollment) && (
+        <button
+          type="button"
+          disabled={deleting}
+          onClick={handleDelete}
+          className="inline-flex cursor-pointer items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-red-200 bg-white px-2.5 py-1.5 font-medium text-red-700 transition hover:border-red-400 hover:bg-red-50 active:scale-95 disabled:opacity-50"
+          title="N'a rien payé : l'enlever de la liste des inscrits"
+        >
+          <span aria-hidden>🗑️</span>
+          <span>{deleting ? "Suppression…" : "Supprimer"}</span>
         </button>
       )}
     </>

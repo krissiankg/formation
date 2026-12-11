@@ -7,7 +7,7 @@ import type { Enrollment } from "@/lib/types";
  * Accès à la formation, par module (ordre du module) :
  * - préinscription validée (2 500 F) → module 0 « Avant de commencer »
  * - 1re tranche payée (30 000 F)     → + module 1 « Mois 1 »
- * - solde payé (47 500 F)            → toute la formation
+ * - solde payé (32 500 F)            → toute la formation
  * Le choix de l'admin (accès complet / bloqué) est prioritaire sur les paiements.
  */
 export type CourseAccess = {

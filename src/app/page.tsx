@@ -157,8 +157,8 @@ function CohortCard({ countdown, seats }: { countdown: string | null; seats: Sea
           })}
         </ul>
         <p className="mt-4 text-sm text-white/60">
-          {formation.sessionsCount} séances de 4 h 30 · du {formation.startLabel} au {formation.endLabel}, avec une
-          pause pendant les fêtes
+          {formation.sessionsCount} séances de 4 h 30 · du {formation.startLabel} au {formation.endLabel}, chaque
+          samedi
         </p>
         <Link
           href="/inscription"
@@ -481,11 +481,11 @@ const steps = [
   { title: "Inscris-toi", text: "Ton nom, ton email et ton numéro WhatsApp. Une minute suffit, rien à payer en ligne." },
   {
     title: "Rejoins le groupe WhatsApp",
-    text: `Le formateur y donne l'adresse exacte et t'explique comment régler ta préinscription de ${formatFcfa(formation.registrationFee)}.`,
+    text: `Le formateur t'y explique comment régler ta préinscription de ${formatFcfa(formation.registrationFee)}.`,
   },
   {
     title: "Ta place est réservée",
-    text: "Dès qu'il valide ta préinscription, ton espace apprenant s'ouvre.",
+    text: "Dès qu'il valide ta préinscription, tu reçois l'adresse exacte du lieu et ton espace apprenant s'ouvre.",
   },
 ];
 

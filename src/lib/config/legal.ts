@@ -8,5 +8,5 @@ export const legal = {
   address: "Abomey-Calavi, Bénin",
   email: "contact@guelichweb.store",
   siteUrl: siteOrigin,
-  lastUpdated: "19 novembre 2026",
+  lastUpdated: "11 décembre 2026",
 } as const;

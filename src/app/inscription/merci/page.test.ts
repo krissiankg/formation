@@ -51,6 +51,15 @@ describe("page Merci après l'inscription", () => {
     expect(html).not.toContain("/espace");
   });
 
+  it("a new sign-up is pushed to pay the pre-registration to learn the address", async () => {
+    mocks.session.mockResolvedValue(student("pending"));
+    const html = await render();
+    expect(html).toContain("Règle ta préinscription pour connaître le lieu");
+    expect(html).toContain("comprise dans le total");
+    // L'adresse n'est plus donnée à tout le groupe : seulement une fois la préinscription réglée.
+    expect(html).not.toContain("donne l&#x27;adresse exacte");
+  });
+
   it("without a saved group link, the button opens the trainer's WhatsApp", async () => {
     mocks.session.mockResolvedValue(student("pending"));
     mocks.groupUrl.mockResolvedValue(null);

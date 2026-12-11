@@ -83,7 +83,7 @@ describe("inscription sans paiement en ligne", () => {
     expect(input.payments.map((p) => [p.kind, p.amount])).toEqual([
       ["registration", 2500],
       ["start", 30000],
-      ["month1", 47500],
+      ["month1", 32500],
     ]);
     expect(mocks.createSession).toHaveBeenCalledWith("enr-1");
     expect(mocks.createTx).not.toHaveBeenCalled();

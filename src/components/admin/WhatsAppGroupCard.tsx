@@ -46,7 +46,7 @@ export function WhatsAppGroupCard({ initialUrl }: { initialUrl: string | null })
       <h2 className="font-display mt-1 text-xl font-bold tracking-tight">Groupe WhatsApp</h2>
       <p className="mt-1 max-w-xl text-xs text-[color:var(--neutral-600)]">
         Chaque inscrit reçoit ce lien juste après le formulaire : sur la page Merci et dans l&apos;email de
-        confirmation. C&apos;est dans ce groupe que tu donnes le lieu et que tu encaisses la préinscription.
+        confirmation. C&apos;est dans ce groupe que tu encaisses la préinscription. Donne l&apos;adresse du lieu seulement à ceux qui l&apos;ont réglée.
       </p>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
         <input

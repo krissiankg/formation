@@ -21,6 +21,15 @@ describe("email messages", () => {
     }
   });
 
+  it("the sign-up email and its reminder say the address comes with the pre-registration", () => {
+    const created = accountCreatedEmail({ firstname: "Awa", scheduleLabel: "Samedi matin", groupUrl });
+    const reminder = registrationReminderEmail({ firstname: "Awa", scheduleLabel: "Samedi matin", groupUrl });
+    for (const email of [created, reminder]) {
+      expect(email.text).toContain("pour connaître l'adresse exacte du lieu de formation");
+      expect(email.text).not.toContain("donne l'adresse exacte");
+    }
+  });
+
   it("without a group link, the sign-up email points to the trainer on WhatsApp", () => {
     const created = accountCreatedEmail({ firstname: "Awa", scheduleLabel: "Samedi matin", groupUrl: null });
     expect(created.text).toContain("https://wa.me/2290166368705");

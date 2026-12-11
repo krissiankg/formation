@@ -19,8 +19,8 @@ export const dynamic = "force-dynamic";
 
 /**
  * Page Merci, après le formulaire d'inscription : la seule suite possible est le groupe WhatsApp,
- * où le formateur donne le lieu et encaisse la préinscription. L'espace apprenant reste fermé
- * tant qu'il ne l'a pas validée dans l'admin.
+ * où le formateur encaisse la préinscription. L'adresse exacte du lieu n'est donnée qu'une fois
+ * la préinscription réglée. L'espace apprenant reste fermé tant qu'il ne l'a pas validée dans l'admin.
  */
 export default async function InscriptionMerciPage() {
   const enrollment = await getSessionEnrollment();
@@ -46,8 +46,8 @@ export default async function InscriptionMerciPage() {
           <p className="mt-4 leading-relaxed text-[color:var(--neutral-600)]">
             <strong className="text-[color:var(--neutral-black)]">Dernière étape obligatoire :</strong>{" "}
             {groupUrl
-              ? "rejoins le groupe WhatsApp de la formation. C'est là que le formateur donne l'adresse exacte, le déroulé de la première séance et la façon de régler ta préinscription."
-              : "écris au formateur sur WhatsApp. Il t'ajoute au groupe de la formation, où il donne l'adresse exacte, le déroulé de la première séance et la façon de régler ta préinscription."}
+              ? "rejoins le groupe WhatsApp de la formation. Le formateur t'y explique le déroulé de la première séance et la façon de régler ta préinscription."
+              : "écris au formateur sur WhatsApp. Il t'ajoute au groupe de la formation et t'explique comment régler ta préinscription."}
           </p>
 
           <a
@@ -67,11 +67,26 @@ export default async function InscriptionMerciPage() {
             .
           </p>
 
+          {/* L'adresse sert de raison de payer : elle n'est donnée qu'aux personnes qui ont réglé leur préinscription. */}
+          <div className="mt-8 rounded-2xl border border-[color:var(--accent)] bg-[color:var(--accent-lightest)] p-5">
+            <p className="font-display text-lg font-bold text-[color:var(--accent-darkest)]">
+              📍 Règle ta préinscription pour connaître le lieu
+            </p>
+            <p className="mt-2 leading-relaxed text-[color:var(--neutral-700)]">
+              L&apos;adresse exacte de la formation, à Godomey, t&apos;est donnée dès que ta préinscription de{" "}
+              <strong className="whitespace-nowrap">{fee}</strong> est réglée. Elle réserve aussi ta place (
+              {formation.seatsHint}) et elle est comprise dans le total de{" "}
+              <span className="whitespace-nowrap">{formatFcfa(formation.totalPrice)}</span> : tu ne la paies pas en
+              plus.
+            </p>
+          </div>
+
           <h2 className="font-display mt-10 text-xl">Et ensuite ?</h2>
           <ol className="mt-4 space-y-4">
             <Step n={1}>
               Dans le groupe, le formateur t&apos;explique comment régler ta préinscription de{" "}
-              <span className="whitespace-nowrap">{fee}</span>. Ta place est réservée dès qu&apos;il l&apos;a validée.
+              <span className="whitespace-nowrap">{fee}</span>. Dès qu&apos;il l&apos;a validée, ta place est réservée
+              et tu reçois l&apos;adresse exacte du lieu.
             </Step>
             <Step n={2}>
               Tu reçois alors un email pour créer ton mot de passe et ouvrir ton espace apprenant.

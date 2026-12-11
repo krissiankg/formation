@@ -48,7 +48,7 @@ export default async function InscriptionPage() {
               • {formation.sessionsCount} séances en présentiel{when} · {formation.startLabel} →{" "}
               {formation.endLabel}
             </li>
-            <li>• {formation.seatsHint} · à Godomey, adresse exacte communiquée avant la première séance</li>
+            <li>• {formation.seatsHint} · à Godomey, adresse exacte donnée une fois la préinscription réglée</li>
             <li>
               • Total : {formatFcfa(formation.totalPrice)}, payable en {formation.installments.length + 1} fois
             </li>

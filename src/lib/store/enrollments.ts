@@ -255,3 +255,14 @@ export async function setAccessOverride(id: string, override: AccessOverride | n
   if (error) throw error;
   return mapRow(data as EnrollmentRow);
 }
+
+/**
+ * Efface un inscrit. Sa progression, son portefeuille et ses projets s'effacent avec lui
+ * (clés étrangères « on delete cascade » en base). La route admin n'appelle cette fonction
+ * que pour un inscrit qui n'a rien payé.
+ */
+export async function deleteEnrollment(id: string): Promise<void> {
+  const supabase = getSupabaseAdmin();
+  const { error } = await supabase.from("enrollments").delete().eq("id", id);
+  if (error) throw error;
+}

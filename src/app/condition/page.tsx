@@ -42,7 +42,7 @@ const sections: LegalSection[] = [
           <li>
             une <strong>formation présentielle</strong> de {formation.durationMonths} mois ({formation.startLabel} →{" "}
             {formation.endLabel}), le week-end selon la classe choisie, à Godomey (adresse exacte communiquée
-            aux inscrits avant la première séance) ;
+            une fois la préinscription réglée) ;
           </li>
           <li>
             un <strong>espace apprenant en ligne</strong> : programme, ressources, quiz, dépôt de projets, suivi

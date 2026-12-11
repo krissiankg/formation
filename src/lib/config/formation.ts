@@ -46,11 +46,11 @@ export const formation = {
   id: "forge-ia-2026-q4",
   title: "Créer et vendre avec l'IA",
   subtitle: "SaaS · Applications · Sites web · Monétisation",
-  startLabel: "28 novembre 2026",
+  startLabel: "6 février 2027",
   /** Premier jour de la cohorte, pour le compte à rebours. */
-  startDate: "2026-11-28",
+  startDate: "2027-02-06",
   /** Dernier jour : présentation des projets et remise des certificats. */
-  endLabel: "16 janvier 2027",
+  endLabel: "13 mars 2027",
   durationMonths: 2,
   sessionsCount: 6,
   location: "Présentiel à Godomey",
@@ -71,7 +71,7 @@ export const formation = {
   sitePrice: { from: 125_000, to: 500_000 },
   currency: "XOF",
   currencyLabel: "FCFA",
-  totalPrice: 80_000,
+  totalPrice: 65_000,
   // Crédit IA inclus pour chaque apprenant (passerelle IA FORGE IA), modifiable par apprenant dans l'admin.
   iaBudgetFcfa: 5_000,
   // Préinscription obligatoire : réserve la place dans le créneau choisi.
@@ -86,15 +86,15 @@ export const formation = {
       id: "start",
       label: "Au démarrage",
       amount: 30_000,
-      due: "Premier jour de formation (samedi 28 novembre 2026)",
-      dueDate: "2026-11-28",
+      due: "Premier jour de formation (samedi 6 février 2027)",
+      dueDate: "2027-02-06",
     },
     {
       id: "month1",
       label: "Solde",
-      amount: 47_500,
-      due: "4e séance, avant la pause des fêtes (samedi 19 décembre 2026)",
-      dueDate: "2026-12-19",
+      amount: 32_500,
+      due: "4e séance (samedi 27 février 2027)",
+      dueDate: "2027-02-27",
     },
   ],
   // Textes de la page d'accueil : des mots que comprend quelqu'un qui n'a jamais codé.
@@ -120,24 +120,24 @@ export const formation = {
   ],
   months: [
     {
-      month: "Partie 1 — Novembre et décembre",
+      month: "Partie 1 — Février",
       focus: "Tes deux premiers sites",
       points: [
         "Tu installes tes outils d'IA et tu crées dès la première séance",
         "Projet 1 : ta page de vente, à partir d'un modèle de design",
         "Projet 2 : un site d'entreprise complet, mis en ligne",
         "Projet 3 : tu démarres ton application en ligne",
-        "4 samedis : 28 novembre, 5, 12 et 19 décembre",
+        "4 samedis : 6, 13, 20 et 27 février",
       ],
     },
     {
-      month: "Partie 2 — Janvier, après les fêtes",
+      month: "Partie 2 — Mars",
       focus: "Ton application et ton offre",
       points: [
         "Ton application encaisse : paiement Mobile Money et mise en ligne",
         "Corriger les erreurs et livrer comme un professionnel",
-        "Le 16 janvier : tu présentes ton projet et tu repars avec ton offre commerciale et ton certificat",
-        "2 samedis : 9 et 16 janvier 2027",
+        "Le 13 mars : tu présentes ton projet et tu repars avec ton offre commerciale et ton certificat",
+        "2 samedis : 6 et 13 mars 2027",
       ],
     },
   ],
@@ -161,7 +161,7 @@ export const formation = {
     },
     {
       q: "Quels sont les jours et les horaires ?",
-      a: "Le samedi matin, de 9h à 13h30. 6 séances, du 28 novembre 2026 au 16 janvier 2027, avec une pause pendant les fêtes : 4 samedis avant Noël (28 novembre, 5, 12 et 19 décembre), puis 2 en janvier (9 et 16 janvier).",
+      a: "Le samedi matin, de 9h à 13h30. 6 séances, du 6 février au 13 mars 2027, chaque samedi sans interruption : 6, 13, 20 et 27 février, puis 6 et 13 mars.",
     },
     {
       q: "Combien de places ?",
@@ -169,7 +169,7 @@ export const formation = {
     },
     {
       q: "Faut-il payer pour s'inscrire ?",
-      a: "Non. L'inscription sur le site ne demande aucun paiement. Ensuite, tu rejoins le groupe WhatsApp de la formation et tu règles au formateur la préinscription de 2 500 F : elle réserve ta place et ouvre ton espace apprenant. Elle n'est pas remboursable si tu changes d'avis.",
+      a: "Non. L'inscription sur le site ne demande aucun paiement. Ensuite, tu rejoins le groupe WhatsApp de la formation et tu règles au formateur la préinscription de 2 500 F : elle réserve ta place, te donne l'adresse exacte du lieu et ouvre ton espace apprenant. Elle est comprise dans le total et n'est pas remboursable si tu changes d'avis.",
     },
     {
       q: "Et si la formation est annulée ou reportée ?",
@@ -177,11 +177,11 @@ export const formation = {
     },
     {
       q: "Où se déroule la formation ?",
-      a: "En présentiel à Godomey. L'adresse exacte est donnée dans le groupe WhatsApp de la formation, que tu rejoins juste après ton inscription.",
+      a: "En présentiel à Godomey. L'adresse exacte t'est donnée dès que ta préinscription est réglée.",
     },
     {
       q: "Comment se paie le reste de la formation ?",
-      a: "Total 80 000 F. Après la préinscription (2 500 F) : 30 000 F le premier jour de formation, puis le solde de 47 500 F à la 4e séance (samedi 19 décembre), avant la pause des fêtes.",
+      a: "Total 65 000 F, préinscription comprise. Après la préinscription (2 500 F) : 30 000 F le premier jour de formation (samedi 6 février), puis le solde de 32 500 F à la 4e séance (samedi 27 février).",
     },
     {
       q: "Comment je reçois les cours et les annonces ?",

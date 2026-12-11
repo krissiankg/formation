@@ -1,7 +1,7 @@
 /**
  * Lien d'invitation du groupe WhatsApp FORGEIA. Stocké en base (app_settings), jamais dans le dépôt
  * qui est public. Donné à chaque inscrit après le formulaire (page Merci, email de confirmation) : c'est dans
- * ce groupe que le formateur donne le lieu et encaisse la préinscription. Dans l'espace apprenant, il reste
+ * ce groupe que le formateur encaisse la préinscription (l'adresse du lieu n'est donnée qu'après). Dans l'espace apprenant, il reste
  * réservé aux inscrits validés (getWhatsAppGroupUrlFor).
  */
 

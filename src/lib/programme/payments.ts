@@ -42,3 +42,11 @@ export function getNextPayment(enrollment: Enrollment) {
   const schedule = getPaymentSchedule(enrollment);
   return schedule.find((p) => p.status === "à venir") ?? null;
 }
+
+/**
+ * Un inscrit qui n'a encore rien payé peut être supprimé de la liste par le formateur.
+ * Dès qu'un paiement est enregistré, on garde l'inscrit : ses reçus et son historique restent consultables.
+ */
+export function canDeleteEnrollment(enrollment: Pick<Enrollment, "payments">): boolean {
+  return !enrollment.payments.some((payment) => payment.status === "paid");
+}
