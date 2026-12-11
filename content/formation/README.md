@@ -8,7 +8,7 @@ données**. Il se modifie depuis le tableau de bord admin :
 - **Admin → Séances** : calendrier des classes
 - **Admin → Todos** : liste de préparation
 
-La formation actuelle compte **6 séances**, du 14 novembre au 19 décembre 2026.
+La formation actuelle compte **6 séances**, du 6 février au 13 mars 2027, une seule classe le samedi matin.
 
 ## Ancienne archive
 
