@@ -10,7 +10,7 @@ import { formation, openSlots, trainer } from "@/lib/config/formation";
 import type { Seats } from "@/lib/enrollment/seats";
 import { getSeats } from "@/lib/enrollment/seats-server";
 import { formatFcfa } from "@/lib/format";
-import { countdownLabel, daysUntilStart, seatsLabel } from "@/lib/landing";
+import { countdownLabel, daysUntilStart, seatsLabel, startDayLabel } from "@/lib/landing";
 import { isSupabaseConfigured } from "@/lib/supabase/admin";
 import { listApprovedTestimonials } from "@/lib/testimonials/store";
 import type { StudentTestimonial } from "@/lib/types";
@@ -25,6 +25,11 @@ const ctaLabel = "Je m'inscris";
 const paymentsCount = formation.installments.length + 1;
 /** « le samedi matin » quand une seule classe est ouverte, sinon « le week-end ». */
 const whenLabel = openSlots.length === 1 ? `le ${openSlots[0].label.toLowerCase()}` : "le week-end";
+/** « Samedi 6 février 2027 » : la date de démarrage, montrée en grand dans le haut de page, la carte et l'appel final. */
+const startDay = startDayLabel(formation.startDate);
+/** Le jour seul, puis la date insécable : la ligne se coupe en « Samedi / 6 février 2027 », jamais au milieu de la date. */
+const startWeekday = startDay.split(" ")[0];
+const startDate = startDay.split(" ").slice(1).join(" ");
 
 export default async function HomePage() {
   const [seats, testimonials] = await Promise.all([loadSeats(), loadTestimonials()]);
@@ -46,7 +51,7 @@ export default async function HomePage() {
         <FinalCta countdown={countdown} />
       </main>
       <SiteFooter />
-      <MobileCtaBar label={ctaLabel} hint={countdown} />
+      <MobileCtaBar label={ctaLabel} hint={countdown ? `${startDay} · ${countdown.toLowerCase()}` : startDay} />
     </>
   );
 }
@@ -76,7 +81,16 @@ function Hero({ countdown, seats }: { countdown: string | null; seats: Seats | n
     <section className="relative overflow-hidden border-b border-[color:var(--border)]">
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:pb-24 lg:pt-20 [&>*]:min-w-0">
         <div className="fade-up max-w-2xl">
-          <p className="section-kicker mb-4">Formation en présentiel à Godomey</p>
+          {/* La date de démarrage, en grand avant le titre : c'est la première chose qu'on doit retenir. */}
+          <p className="mb-5 inline-flex flex-col gap-x-2 gap-y-0.5 rounded-2xl border border-[color:var(--accent)] bg-[color:var(--accent-lightest)] px-4 py-2.5 font-display text-lg font-bold text-[color:var(--accent-darkest)] sm:flex-row sm:items-center">
+            <span className="whitespace-nowrap">
+              <span aria-hidden>📅 </span>
+              {startDay}
+            </span>
+            <span className="font-sans text-sm font-medium text-[color:var(--neutral-600)] sm:text-base">
+              <span className="hidden sm:inline">· </span>en présentiel à Godomey
+            </span>
+          </p>
           <h1 className="font-display text-[1.9rem] font-extrabold leading-[1.12] tracking-tight text-[color:var(--neutral-black)] sm:text-5xl lg:text-[3.3rem]">
             Crée des sites et des applications avec l&apos;IA.{" "}
             <span className="whitespace-nowrap text-[color:var(--accent)]">Et vends-les.</span>
@@ -129,10 +143,10 @@ function CohortCard({ countdown, seats }: { countdown: string | null; seats: Sea
       <div className="pointer-events-none absolute -right-8 -top-10 size-40 rounded-full bg-[color:color-mix(in_srgb,var(--accent)_45%,transparent)] blur-2xl orb-one" />
       <div className="relative">
         <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">
-          Cohorte du {formation.startLabel}
+          {countdown ?? "Prochaine cohorte"}
         </p>
-        <p className="font-display mt-2 text-2xl font-bold text-white sm:text-3xl">
-          {countdown ?? "Inscriptions ouvertes"}
+        <p className="font-display mt-2 text-3xl font-bold leading-tight text-white sm:text-4xl">
+          {startWeekday} <span className="whitespace-nowrap">{startDate}</span>
         </p>
         <ul className="mt-5 divide-y divide-white/10 border-y border-white/10">
           {openSlots.map((slot) => {
@@ -571,7 +585,11 @@ function FinalCta({ countdown }: { countdown: string | null }) {
               </h2>
               <p className="mt-4 text-white/65">
                 {formation.maxPerClass} places seulement. Inscris-toi en une minute, sans payer en ligne, et rejoins la
-                cohorte du {formation.startLabel}.
+                prochaine cohorte.
+              </p>
+              <p className="font-display mt-6 text-2xl font-bold text-[color:var(--accent-lightest)] sm:text-3xl">
+                <span aria-hidden>📅 </span>
+                {startWeekday} <span className="whitespace-nowrap">{startDate}</span>
               </p>
               <Link
                 href="/inscription"

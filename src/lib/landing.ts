@@ -25,3 +25,16 @@ export function seatsLabel(seat: { left: number; full: boolean }): string | null
   if (seat.left > SEATS_SHOWN_FROM) return null;
   return seat.left === 1 ? "Plus qu'une place" : `Plus que ${seat.left} places`;
 }
+
+/** Date de démarrage écrite en entier, le jour en tête : « Samedi 6 février 2027 ». */
+export function startDayLabel(startDate: string): string {
+  // Midi UTC et fuseau UTC : le jour affiché ne dépend pas du fuseau du serveur.
+  const label = new Date(`${startDate}T12:00:00Z`).toLocaleDateString("fr-FR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}

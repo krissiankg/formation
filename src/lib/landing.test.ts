@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countdownLabel, daysUntilStart, seatsLabel } from "@/lib/landing";
+import { countdownLabel, daysUntilStart, seatsLabel, startDayLabel } from "@/lib/landing";
 
 describe("daysUntilStart", () => {
   it("counts calendar days in Benin time", () => {
@@ -44,5 +44,15 @@ describe("seatsLabel", () => {
 
   it("says when a class is full", () => {
     expect(seatsLabel({ left: 0, full: true })).toBe("Complet");
+  });
+});
+
+describe("startDayLabel", () => {
+  it("writes the start date in full, weekday first", () => {
+    expect(startDayLabel("2027-02-06")).toBe("Samedi 6 février 2027");
+  });
+
+  it("does not shift the day whatever the server time zone", () => {
+    expect(startDayLabel("2027-03-13")).toBe("Samedi 13 mars 2027");
   });
 });
